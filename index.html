@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Диана - Фотомодель</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f5f2;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        nav {
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            background-color: #f8f5f2;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #8b5a2b;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #5a4a3a;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #8b5a2b;
+        }
+        
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 40px 0;
+        }
+        
+        .hero-content {
+            flex: 1;
+            padding-right: 50px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 5px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #3c2f2f;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #8b5a2b;
+            font-weight: 400;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #5a4a3a;
+            max-width: 90%;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #8b5a2b;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .cta-button:hover {
+            background: #7a4d25;
+            transform: translateY(-2px);
+        }
+        
+        .next-section {
+            display: inline-flex;
+            align-items: center;
+            color: #8b5a2b;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+        
+        .next-section i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .next-section:hover i {
+            transform: translateY(3px);
+        }
+        
+        .about {
+            padding: 80px 0;
+            background-color: #f0ebe6;
+            text-align: center;
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #3c2f2f;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #8b5a2b;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            color: #5a4a3a;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .achievements {
+            padding: 80px 0;
+            background-color: #3c2f2f;
+            color: #f8f5f2;
+        }
+        
+        .achievements .section-title {
+            color: #f8f5f2;
+            text-align: center;
+        }
+        
+        .achievements-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .achievement-card {
+            background-color: #5a4a3a;
+            border-radius: 10px;
+            overflow: hidden;
+            flex: 1 1 350px;
+            max-width: 380px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        
+        .achievement-image {
+            width: 100%;
+            height: 470px;
+            overflow: hidden;
+        }
+        
+        .achievement-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        
+        .achievement-content {
+            padding: 25px;
+        }
+        
+        .achievement-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #f8f5f2;
+            font-weight: 600;
+        }
+        
+        .achievement-description {
+            color: #d9d1c7;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            
+            .description {
+                max-width: 100%;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .achievements-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .achievement-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">DIANA</div>
+            <div class="nav-links">
+                <a href="#about">Обо мне</a>
+                <a href="#achievements">Достижения</a>
+                <a href="#contact">Контакты</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="container" style="display: flex; align-items: center;">
+            <div class="hero-content">
+                <h1>Привет! Я Диана — профессиональная фотомодель</h1>
+                <h2>Создаю элегантные и вдохновляющие образы</h2>
+                <p class="description">
+                    Специализируюсь на фэшн-съемках, рекламных кампаниях и арт-проектах. 
+                    Работаю с ведущими фотографами и брендами, создавая запоминающиеся визуальные образы.
+                </p>
+
+                <a href="#contact" class="cta-button">Связаться со мной</a>
+                
+                <br>
+            
+                <a href="#about" class="next-section">
+                    Узнать больше
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img src="C:\Users\User\Desktop\WEB\яяяя.jpg" alt="Диана">
+            </div>
+        </div>
+    </section>
+    
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">Обо мне</h2>
+                <p class="about-text">
+                    Я профессиональная фотомодель c 7-летним опытом работы в индустрии моды. 
+                    Начала свою карьеру, еще учась в школе, а сейчас сотрудничаю с брендами 
+                    и фотографами по всей стране.
+                </p>
+                <p class="about-text">
+                    Моя специализация — фэшн-съемки, рекламные кампании и арт-проекты. 
+                    Я верю, что настоящая красота заключается в естественности и индивидуальности, 
+                    и стремлюсь передать это в каждой своей работе.
+                </p>
+                <p class="about-text">
+                    Считаю важным не только выглядеть хорошо, но и постоянно 
+                    развиваться как личность.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="achievements" id="achievements">
+        <div class="container">
+            <h2 class="section-title">Мои достижения</h2>
+            <div class="achievements-container">
+                <div class="achievement-card">
+                    <div class="achievement-image">
+                        <img src="C:\Users\User\Desktop\WEB\фэшн.jpg" alt="Фэшн">
+                    </div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">Участие в съемках телевизионного показа "Inter fashion day"</h3>
+                        <p class="achievement-description">
+                            Участвовала в съемках телепоказа на 8 канале в рамках программы "Inter fashion day". 
+                            Представялала коллекицю дизайнера Арины Парамоновой.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-image">
+                        <img src="C:\Users\User\Desktop\WEB\мирада.jpg" alt="Мирада">
+                    </div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">Лицо танцевального бренда "MIRADA"</h3>
+                        <p class="achievement-description">
+                            Стала лицом танцевального бренда одежды "MIRADA" в 2023 году.
+                            Съемка проходила под руководством финалистки Мисс Беларусь Илоны Жегждрынь.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-image">
+                        <img src="C:\Users\User\Desktop\WEB\неделя моды.jpg" alt="Belarus Fashion Art Week">
+                    </div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">Belarus Fashion Art Week</h3>
+                        <p class="achievement-description">
+                            В 2025 году приняла участие в Belarus Fashion Art Week. 
+                            Предстаялала коллекцию "Фрида" дизайнера Вадима Атадурдуева.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
